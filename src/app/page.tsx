@@ -1,12 +1,10 @@
 import Image from "next/image";
 import "./globals.css";
-import "./styles/contact.css";
 import "./styles/home.css";
-import rainbow from "./assets/rainbow.jpg";
-import Carousel from "./components/carousel";
-import Amenities from "./components/amenities";
-import Contact from "./components/contact";
-import AirBnB from "./components/airbnb";
+import Carousel from "./components/ImageCarousel/carousel";
+import Amenities from "./components/Amenities/amenities";
+import Contact from "./components/ContactBox/contact";
+import AirBnB from "./components/Airbnb/airbnb";
 //public\images\cedar\bathroom.jpeg
 const cedarImages = [
   "/images/cedar/bathroom.jpeg",
@@ -17,6 +15,17 @@ const cedarImages = [
 const mapleImages = [
   "/images/maple/kitchen.jpg",
   "/images/maple/bedroom.jpg"
+]
+const houseImages = [
+  "/images/front.png",
+  "/images/boat.JPG",
+  "/images/by-1.jpeg",
+  "/images/by-2.jpeg",
+  "/images/by-3.png",
+  "/images/by-4.png",
+  "/images/ht-1.jpeg",
+  "/images/ht-2.png",
+  
 ]
 export default function Home() {
   return (
@@ -29,7 +38,7 @@ export default function Home() {
             className="object-cover"
           /> */}
           <Image
-            src="/images/ht-2.JPG"
+            src="/images/front.png"
             alt="boatpic"
             width={500}
             height={500}
@@ -43,7 +52,7 @@ export default function Home() {
             priority
           />
           <Image
-            src="/images/gate.jpeg"
+            src="/images/gate.png"
             alt="boatpic"
             width={500}
             height={500}
@@ -116,6 +125,11 @@ export default function Home() {
       </div>
 
       <div className="gallery-section">
+        <section className="gallery-block">
+           <div className="max-w-3xl mx-auto">
+            <Carousel images={houseImages} />
+          </div>
+        </section>
         <section className="gallery-block">
           <h2 className="gallery-title">Cedar Loft</h2>
           <div className="max-w-5xl mx-auto">
